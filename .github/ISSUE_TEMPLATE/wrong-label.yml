@@ -1,0 +1,35 @@
+name: A label looks wrong
+description: A move is called brilliant, a mistake or anything else, and you disagree
+title: "Label: "
+labels: ["labels"]
+body:
+  - type: input
+    id: game
+    attributes:
+      label: Game
+      description: A Lichess or chess.com link. For a pasted game, put the PGN in the last box.
+    validations:
+      required: true
+  - type: input
+    id: move
+    attributes:
+      label: Move
+      placeholder: "16. Qb8+"
+    validations:
+      required: true
+  - type: input
+    id: labels
+    attributes:
+      label: Label you got, and label you expected
+      placeholder: "Best, expected Brilliant"
+    validations:
+      required: true
+  - type: dropdown
+    id: level
+    attributes:
+      label: Analysis level
+      options: [Standard, Fast, Deep]
+  - type: textarea
+    id: why
+    attributes:
+      label: Why

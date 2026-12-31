@@ -1,0 +1,91 @@
+# Tests every change, publishes the website from main, and makes a release from
+# every tag such as v0.1.0.
+name: Build
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: cargo-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
+      - name: Install wasm-bindgen
+        env:
+          VERSION: "0.2.130" # the same as in Cargo.lock
+        run: |
+          name="wasm-bindgen-$VERSION-x86_64-unknown-linux-musl"
+          url="https://github.com/wasm-bindgen/wasm-bindgen/releases/download/$VERSION/$name.tar.gz"
+          curl -sSfL --retry 3 -O "$url" -O "$url.sha256sum"
+          echo "$(cut -d' ' -f1 "$name.tar.gz.sha256sum")  $name.tar.gz" | sha256sum --check
+          mkdir -p "$HOME/.local/bin"
+          tar xzf "$name.tar.gz" --strip-components=1 -C "$HOME/.local/bin"
+          rm "$name.tar.gz" "$name.tar.gz.sha256sum"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - run: rustup target add wasm32-unknown-unknown
+      - run: node scripts/build.mjs
+      - run: cargo test
+      - run: node --test tests/
+      - name: Zip the extensions
+        run: |
+          for browser in chrome firefox; do
+            (cd "dist/extension-$browser" && zip -qr "../open-chess-analysis-$browser.zip" .)
+          done
+      - uses: actions/upload-artifact@v7
+        with:
+          name: extensions
+          path: dist/*.zip
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: dist/site
+
+  website:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    concurrency: pages
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: extensions
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+          NOTES: |
+            **Chrome, Edge, Brave, Opera:** unzip `open-chess-analysis-chrome.zip`, open `chrome://extensions`, switch on Developer mode, choose *Load unpacked* and pick the folder.
+
+            **Firefox:** open `about:debugging#/runtime/this-firefox`, choose *Load Temporary Add-on* and pick `open-chess-analysis-firefox.zip`. Firefox removes it when it closes.
+        run: gh release create "$TAG" *.zip --title "$TAG" --notes "$NOTES" --generate-notes

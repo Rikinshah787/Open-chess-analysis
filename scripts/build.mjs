@@ -1,4 +1,5 @@
-// Builds everything into dist/: the website and one extension per browser family.
+// Builds everything into dist/: the app, one extension per browser family, and the
+// public site (landing page with the app under app/).
 //   node scripts/build.mjs
 import { execFileSync } from "node:child_process";
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -32,4 +33,6 @@ for (const [name, content] of [["chrome", manifest], ["firefox", firefox]]) {
   cpSync(at("dist/web"), join(out, "app"), { recursive: true });
   writeFileSync(join(out, "manifest.json"), JSON.stringify(content, null, 2));
 }
-console.log("Built dist/web, dist/extension-chrome and dist/extension-firefox");
+cpSync(at("site"), at("dist/site"), { recursive: true });
+cpSync(at("dist/web"), at("dist/site/app"), { recursive: true });
+console.log("Built dist/site, dist/web, dist/extension-chrome and dist/extension-firefox");

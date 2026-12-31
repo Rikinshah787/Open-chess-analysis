@@ -106,6 +106,7 @@ function showScreen() {
   frame.src = api.runtime.getURL(`app/index.html?embed=1#${game.key}?side=${site.side()}`);
   frame.title = "Open-chess-analysis game review";
   frame.style.cssText = "position:fixed;inset:0;width:100%;height:100%;border:0;color-scheme:normal";
+  frame.allow = "clipboard-write"; // for Share link and Copy PGN
   // The arrow keys should step through the review, not the page behind it.
   frame.addEventListener("load", () => frame.focus());
   mount(true, frame);

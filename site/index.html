@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://lichess.org https://api.chess.com">
+  <title>Open-chess-analysis: free game review for Lichess and chess.com</title>
+  <meta name="description" content="See every brilliant move, miss and blunder in your Lichess and chess.com games. Free, open source, no daily limit.">
+  <link rel="canonical" href="https://rikinshah787.github.io/Open-chess-analysis/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="White to move. Can you find the brilliant move?">
+  <meta property="og:description" content="Free, open-source game review for Lichess and chess.com. No daily limit.">
+  <meta property="og:url" content="https://rikinshah787.github.io/Open-chess-analysis/">
+  <meta property="og:image" content="https://rikinshah787.github.io/Open-chess-analysis/img/social.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="A chess position with White to move, next to the words: Find the brilliant move">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="app/icons/48.png">
+  <link rel="stylesheet" href="app/vendor/chessground/chessground.base.css">
+  <link rel="stylesheet" href="app/vendor/chessground/chessground.cburnett.css">
+  <link rel="stylesheet" href="app/style.css">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body class="site">
+  <header class="top wide">
+    <a class="brand" href="./"><img src="app/icons/48.png" alt="" width="24" height="24">Open-chess-analysis</a>
+    <nav><a href="#extension">Extension</a><a href="https://github.com/Rikinshah787/Open-chess-analysis">GitHub</a></nav>
+  </header>
+
+  <main>
+    <section class="hero wide">
+      <div class="intro">
+        <h1>Every game reviewed. No paywall.</h1>
+        <p class="lead">Find the brilliant moves, misses and blunders in your Lichess and chess.com games. It is free, there is no daily limit, and the engine runs on your own computer.</p>
+      </div>
+
+      <div class="puzzle">
+        <div class="board" id="board"></div>
+        <div class="verdict" aria-live="polite">
+          <span id="mark"></span>
+          <p id="say"><strong>White to move.</strong> Find the brilliant move.</p>
+          <button class="secondary" id="show">Show me</button>
+        </div>
+      </div>
+
+      <div class="begin">
+        <form id="start">
+          <fieldset class="levels">
+            <legend>Where do you play?</legend>
+            <label><input type="radio" name="site" value="lichess" checked><span>Lichess</span></label>
+            <label><input type="radio" name="site" value="chesscom"><span>chess.com</span></label>
+          </fieldset>
+          <label for="player">Your username</label>
+          <div class="fields">
+            <input id="player" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="note problem">
+            <button class="primary">Review my games</button>
+          </div>
+          <p class="error" id="problem" role="alert" hidden></p>
+          <p class="muted small" id="note">No password and no sign-up. Only your public games are read.</p>
+        </form>
+        <p class="else"><a href="#extension">Get the browser extension</a><a href="app/">Paste a game instead</a></p>
+      </div>
+    </section>
+
+    <section class="wide report-section">
+      <div class="heading">
+        <h2>See where the game turned</h2>
+        <p>Step through the moments that decided it, read what went wrong, then play your mistakes again until you find the right move.</p>
+      </div>
+      <picture>
+        <source srcset="img/review-phone-dark.webp" media="(max-width: 600px) and (prefers-color-scheme: dark)" width="390" height="780">
+        <source srcset="img/review-phone-light.webp" media="(max-width: 600px)" width="390" height="780">
+        <source srcset="img/review-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="img/review-light.webp" width="1280" height="760" loading="lazy" alt="The review of Morphy's Opera Game: the board after the queen sacrifice, the evaluation graph, accuracy for both players and a count of every kind of move">
+      </picture>
+    </section>
+
+    <section class="wide">
+      <div class="heading">
+        <h2>Every move gets a label</h2>
+        <p>Labels depend on how much of your winning chances a move gives away, so a slip in a level game counts for more than one in a won game.</p>
+      </div>
+      <dl class="labels" id="labels"></dl>
+    </section>
+
+    <section class="wide extension" id="extension">
+      <div>
+        <h2>The extension opens the review for you</h2>
+        <p>When your game ends on Lichess or chess.com, a small card appears with your accuracy and mistakes. On Lichess, opening the analysis board shows the full review straight away. It does nothing while you are still playing.</p>
+        <p class="downloads">
+          <a class="primary" href="https://github.com/Rikinshah787/Open-chess-analysis/releases/latest/download/open-chess-analysis-chrome.zip">Download for Chrome, Edge, Brave</a>
+          <a class="secondary" href="https://github.com/Rikinshah787/Open-chess-analysis/releases/latest/download/open-chess-analysis-firefox.zip">Download for Firefox</a>
+        </p>
+        <p>It is not in the extension stores yet, so you add it by hand:</p>
+        <ol>
+          <li>Unzip the download and keep the folder.</li>
+          <li>Open <code>chrome://extensions</code> and switch on Developer mode.</li>
+          <li>Choose Load unpacked and pick the folder.</li>
+        </ol>
+        <p class="muted small">In Firefox, open <code>about:debugging#/runtime/this-firefox</code>, choose Load Temporary Add-on and pick the zip. Firefox removes it when you close the browser.</p>
+      </div>
+      <picture>
+        <source srcset="img/card-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="img/card-light.webp" width="300" height="290" loading="lazy" alt="The card shown after a game, with accuracy for both players and the number of brilliant, great and best moves, mistakes, misses and blunders">
+      </picture>
+    </section>
+
+    <section class="wide questions">
+      <h2>Good to know</h2>
+      <div>
+        <h3>Will it match chess.com's labels?</h3>
+        <p>Often, but not always. chess.com does not publish exactly how its labels work, so these rules are our own. They are <a href="https://github.com/Rikinshah787/Open-chess-analysis#how-moves-are-labelled">written down</a> for anyone to check.</p>
+        <h3>What leaves my computer?</h3>
+        <p>Your browser asks Lichess or chess.com for your public games. There is no server of ours, so the analysis and your reviews stay with you.</p>
+        <h3>Is this allowed?</h3>
+        <p>It only looks at finished games. The extension checks with the site that a game is over before it shows anything.</p>
+        <h3>Can I help?</h3>
+        <p>Yes. If a label looks wrong, <a href="https://github.com/Rikinshah787/Open-chess-analysis/issues/new/choose">send us the game</a>. The code is GPL-3.0, and a star on GitHub helps other players find it.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wide">
+    <p>Built on <a href="https://stockfishchess.org">Stockfish</a> and <a href="https://github.com/lichess-org/chessground">Chessground</a>. Not affiliated with Lichess or chess.com.</p>
+    <a href="https://github.com/Rikinshah787/Open-chess-analysis">Source code</a>
+  </footer>
+  <script type="module" src="site.js"></script>
+</body>
+</html>

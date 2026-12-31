@@ -1,0 +1,29 @@
+name: Something does not work
+description: The website or the extension does the wrong thing
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The address you were on, such as a game link
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options: [Extension on Lichess, Extension on chess.com, Website]
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Chrome 150
+    validations:
+      required: true

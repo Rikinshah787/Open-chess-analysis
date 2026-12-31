@@ -7,12 +7,14 @@ import { annotatedPgn, lineScore, moveName, moveNumber, percent, scoreText, winO
 import { evalGraph } from "./graph.js";
 import { badge, LABELS, NOTABLE, squareBadge } from "./labels.js";
 import { loadCore, review } from "./session.js";
-import { gameUrl } from "./sources.js";
+import { gameUrl, inExtension } from "./sources.js";
 import { get } from "./store.js";
 
 /** A practice answer may cost this much in winning chances and still count. */
 const CLOSE_ENOUGH = 0.05;
 const MISTAKES = new Set(["mistake", "miss", "blunder"]);
+/** Where shared links open: this website, or the public one from the extension. */
+const SITE = inExtension ? "https://rikinshah787.github.io/Open-chess-analysis/app/" : location.href.split("#")[0];
 
 export async function showReview(screen, key, options, leave) {
   const { main, signal } = screen;
@@ -97,19 +99,26 @@ function createView({ main, signal, setKeys }, first, isFinal, { key, level, opt
   }
 
   const nav = (label, symbol, action) => h("button", { "aria-label": label, title: label, onclick: action }, symbol);
-  const copy = h("button", {
-    class: "link",
-    onclick: async () => {
-      try {
-        await navigator.clipboard.writeText(annotatedPgn(report));
-        copy.textContent = "Copied";
-      } catch {
-        copy.textContent = "Could not copy";
-      }
-      setTimeout(() => (copy.textContent = "Copy PGN with notes"), 1800);
-    },
-  }, "Copy PGN with notes");
+  const copyButton = (name, text) => {
+    const button = h("button", {
+      class: "link",
+      onclick: async () => {
+        try {
+          await navigator.clipboard.writeText(text());
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Could not copy";
+        }
+        setTimeout(() => (button.textContent = name), 1800);
+      },
+    }, name);
+    return button;
+  };
+  const copy = copyButton("Copy PGN", () => annotatedPgn(report));
   const source = gameUrl(key);
+  // Anyone can open a Lichess review by its link. The website cannot load single
+  // chess.com games, and pasted games are only on this device.
+  const share = key.startsWith("lichess/") && copyButton("Share link", () => `${SITE}#${key}${you === "black" ? "?side=black" : ""}`);
 
   main.className = "review";
   main.replaceChildren(
@@ -122,7 +131,7 @@ function createView({ main, signal, setKeys }, first, isFinal, { key, level, opt
         nav("Next key moment (space)", "★", nextMoment), nav("Flip board (f)", "⇅", flip)),
       h("div", { class: "tabs", role: "tablist" }, tabButtons), reportBody, movesBody,
       h("footer", {},
-        source && h("a", { href: source, target: "_blank", rel: "noreferrer" }, "Original game"), copy,
+        source && h("a", { href: source, target: "_blank", rel: "noreferrer" }, "Original game"), share, copy,
         level !== "deep" && h("a", { href: `#${key}?${new URLSearchParams({ side: you, level: "deep" })}` }, "Analyse deeper"))));
 
   const board = Chessground(boardEl, {

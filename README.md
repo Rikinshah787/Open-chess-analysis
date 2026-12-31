@@ -1,33 +1,56 @@
+<div align="center">
+
+<img src="web/icons/128.png" width="72" alt="">
+
 # Open-chess-analysis
 
-Free, open-source game review for chess. It labels every move (brilliant, great,
-best, mistake, miss, blunder and more), gives both players an accuracy score and
-explains what went wrong, for Lichess and chess.com games.
+**Free game review for Lichess and chess.com. Every move labelled, no daily limit, no paywall.**
 
-Stockfish runs on your own computer, so there is no sign-up, no server and no
-daily limit.
+[**Try it now**](https://rikinshah787.github.io/Open-chess-analysis/) &nbsp;·&nbsp;
+[Get the extension](#install-the-extension) &nbsp;·&nbsp;
+[Discuss](https://github.com/Rikinshah787/Open-chess-analysis/discussions)
 
-- **Connect your username** (no password) and your latest games are listed. Leave
-  the page open and your next Lichess game opens by itself when it ends.
-- **Browser extension:** when your game ends, a card with the review appears on
-  the page. One click opens the full report. On Lichess, opening the analysis
-  board of a finished game shows the full report straight away, and the account
-  you are logged in with is connected for you.
-- **Builds on Lichess's analysis:** if Lichess has already analysed the game, its
-  evaluations are used, and we add labels, best lines and comments.
-- **Key moments** of the game, one key press apart.
-- **Retry your mistakes** on the board, checked by the engine.
-- **Try your own moves** in any position and see the best answer.
-- **Copy the game with notes** as PGN, for a Lichess study or any chess program.
+[![Build](https://github.com/Rikinshah787/Open-chess-analysis/actions/workflows/build.yml/badge.svg)](https://github.com/Rikinshah787/Open-chess-analysis/actions/workflows/build.yml)
+[![Release](https://img.shields.io/github/v/release/Rikinshah787/Open-chess-analysis)](https://github.com/Rikinshah787/Open-chess-analysis/releases/latest)
+[![Licence: GPL-3.0](https://img.shields.io/badge/licence-GPL--3.0-0b7d70)](LICENSE)
+
+<a href="https://rikinshah787.github.io/Open-chess-analysis/"><img src="site/img/demo.gif" width="860" alt="Stepping through the review of Morphy's Opera Game: each move gets a label, an evaluation and a comment, and 16. Qb8+ is marked brilliant"></a>
+
+</div>
+
+Type your username and see which of your moves were brilliant, which were blunders,
+and what you should have played. Stockfish runs on your own computer, so there is no
+sign-up, no server and nothing to pay for.
+
+- **Labels for every move**, from brilliant to blunder, with accuracy, a rough game
+  rating and a comment that explains what went wrong.
+- **Opens by itself.** With the extension, a card with your review appears when your
+  game ends. On Lichess, the analysis board of a finished game shows the full review.
+- **Builds on Lichess's analysis.** If Lichess has already analysed the game, the
+  report appears at once and our own engine work refines it.
+- **Learn from it.** Jump between key moments, play your mistakes again, and try your
+  own ideas against the engine.
+- **Share it.** Copy a link that opens the review of a Lichess game for anyone, or
+  copy the game with notes as PGN.
+
+If it is useful to you, a star helps other players find it.
 
 ## Install the extension
 
-There is no store listing yet, so build it first (below), then:
+Download it from the [latest release](https://github.com/Rikinshah787/Open-chess-analysis/releases/latest).
+It is not in the browser stores yet, so you add it by hand:
 
-- **Chrome, Edge, Brave, Opera:** open `chrome://extensions`, turn on Developer
-  mode, choose *Load unpacked* and pick `dist/extension-chrome`.
-- **Firefox:** open `about:debugging#/runtime/this-firefox`, choose *Load
-  Temporary Add-on* and pick `dist/extension-firefox/manifest.json`.
+- **Chrome, Edge, Brave, Opera:** unzip
+  [open-chess-analysis-chrome.zip](https://github.com/Rikinshah787/Open-chess-analysis/releases/latest/download/open-chess-analysis-chrome.zip),
+  open `chrome://extensions`, switch on Developer mode, choose *Load unpacked* and
+  pick the folder.
+- **Firefox:** download
+  [open-chess-analysis-firefox.zip](https://github.com/Rikinshah787/Open-chess-analysis/releases/latest/download/open-chess-analysis-firefox.zip),
+  open `about:debugging#/runtime/this-firefox`, choose *Load Temporary Add-on* and
+  pick the zip. Firefox removes it when it closes.
+
+This is a first version. If something does not appear on a game page, please
+[report it](https://github.com/Rikinshah787/Open-chess-analysis/issues/new/choose).
 
 ## Build
 
@@ -42,10 +65,11 @@ node scripts/build.mjs
 Run the website with any static file server:
 
 ```sh
-python3 -m http.server 8765 --directory dist/web
+python3 -m http.server 8765 --directory dist/site
 ```
 
-Then open <http://127.0.0.1:8765>. To review a game in the terminal:
+Then open <http://127.0.0.1:8765>. The extension is in `dist/extension-chrome` and
+`dist/extension-firefox`. To review a game in the terminal:
 
 ```sh
 node scripts/review.mjs game.pgn standard
@@ -109,9 +133,16 @@ that way in contributions: engine help during a game is cheating.
 | Path | What it is |
 |---|---|
 | `core/` | Rust: PGN, chess.com import, labels, accuracy, comments. Compiled to WebAssembly |
-| `web/` | The website, plain JavaScript modules |
-| `extension/` | Manifest, page watcher and popup. The rest is the website |
+| `web/` | The app: start page and review, plain JavaScript modules |
+| `site/` | The landing page |
+| `extension/` | Manifest, page watcher and popup. The rest is the app |
 | `vendor/` | Stockfish 19 Lite and Chessground, unmodified |
+
+## Contributing
+
+The most useful thing you can send is [a game where a label looks
+wrong](https://github.com/Rikinshah787/Open-chess-analysis/issues/new?template=wrong-label.yml).
+For code, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence and credits
 

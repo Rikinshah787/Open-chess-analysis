@@ -2,7 +2,7 @@
 
 import { getGame, saveGame } from "./store.js";
 
-const inExtension = Boolean(globalThis.chrome?.runtime?.id);
+export const inExtension = Boolean(globalThis.chrome?.runtime?.id);
 
 // Eight-letter Lichess pages that look like game ids.
 const NOT_GAMES = new Set(["training", "analysis", "practice", "features", "streamer"]);
