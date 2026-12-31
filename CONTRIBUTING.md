@@ -14,7 +14,7 @@ Build it as described in the [README](README.md#build), then run both test suite
 
 ```sh
 cargo test
-node --test tests/
+node --test tests/*.test.mjs
 ```
 
 Labels are decided in `core/src/review.rs` and comments in `core/src/coach.rs`. To

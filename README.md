@@ -96,7 +96,7 @@ on average.
 
 ```sh
 cargo test
-node --test tests/     # after a build
+node --test tests/*.test.mjs     # after a build
 ```
 
 ## How moves are labelled
