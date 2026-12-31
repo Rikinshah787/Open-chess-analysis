@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Postmortem: free chess game review",
+  "short_name": "Postmortem",
+  "version": "0.1.0",
+  "description": "Reviews your Lichess and chess.com games when they end: brilliant moves, mistakes, blunders and accuracy. Free and open source.",
+  "icons": { "16": "app/icons/16.png", "48": "app/icons/48.png", "128": "app/icons/128.png" },
+  "action": { "default_popup": "popup.html", "default_icon": { "16": "app/icons/16.png", "48": "app/icons/48.png" } },
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["https://lichess.org/*", "https://www.chess.com/*", "https://api.chess.com/*"],
+  "content_scripts": [
+    { "matches": ["https://lichess.org/*", "https://www.chess.com/*"], "js": ["content.js"], "run_at": "document_idle" }
+  ],
+  "web_accessible_resources": [
+    { "resources": ["app/card.html", "app/index.html"], "matches": ["https://lichess.org/*", "https://www.chess.com/*"] }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "cross_origin_embedder_policy": { "value": "require-corp" }
+}

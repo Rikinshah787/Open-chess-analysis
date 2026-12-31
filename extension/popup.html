@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Postmortem</title>
+  <link rel="stylesheet" href="app/style.css">
+  <style>
+    body { width: 260px; min-height: 0; padding: 16px; background: var(--panel); display: grid; gap: 12px; }
+    .second { background: var(--raised); font-weight: 600; padding: 11px 16px; }
+    label { display: flex; gap: 9px; align-items: start; }
+  </style>
+</head>
+<body>
+  <button class="primary" id="this" hidden>Review this game</button>
+  <button class="second" id="open">Open Postmortem</button>
+  <p class="muted small" id="account" hidden></p>
+  <label><input type="checkbox" id="auto"> <span>Open reviews automatically: when my game ends, and on the Lichess analysis page</span></label>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
