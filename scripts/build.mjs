@@ -12,7 +12,7 @@ const run = (command, ...args) => execFileSync(command, args, { cwd: root, stdio
 rmSync(at("dist"), { recursive: true, force: true });
 run("cargo", "build", "--release", "--lib", "--target", "wasm32-unknown-unknown");
 run("wasm-bindgen", "--target", "web", "--no-typescript", "--out-dir", at("dist/web/core"),
-  at("target/wasm32-unknown-unknown/release/postmortem_core.wasm"));
+  at("target/wasm32-unknown-unknown/release/open_chess_analysis_core.wasm"));
 
 cpSync(at("web"), at("dist/web"), { recursive: true });
 cpSync(at("vendor"), at("dist/web/vendor"), { recursive: true });
@@ -22,7 +22,7 @@ const manifest = JSON.parse(readFileSync(at("extension/manifest.json"), "utf8"))
 const firefox = {
   ...manifest,
   browser_specific_settings: {
-    gecko: { id: "postmortem@postmortem.invalid", strict_min_version: "128.0", data_collection_permissions: { required: ["none"] } },
+    gecko: { id: "open-chess-analysis@open-chess-analysis.invalid", strict_min_version: "128.0", data_collection_permissions: { required: ["none"] } },
   },
 };
 for (const [name, content] of [["chrome", manifest], ["firefox", firefox]]) {

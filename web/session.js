@@ -1,6 +1,6 @@
 // Turns a game key into a report, reusing saved engine work.
 
-import init, { chesscomToPgn, legalMoves, parseGame, playMove, reviewGame, secondLook } from "./core/postmortem_core.js";
+import init, { chesscomToPgn, legalMoves, parseGame, playMove, reviewGame, secondLook } from "./core/open_chess_analysis_core.js";
 import { analyse, LEVELS } from "./engine.js";
 import { loadPgn } from "./sources.js";
 import { getGame, saveGame } from "./store.js";

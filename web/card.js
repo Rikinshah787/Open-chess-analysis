@@ -10,8 +10,8 @@ const params = new URLSearchParams(location.search);
 const key = params.get("game");
 const side = params.get("side") === "black" ? "black" : "white";
 
-const close = h("button", { class: "close", "aria-label": "Close", onclick: () => parent.postMessage("postmortem:close", "*") }, "✕");
-const head = h("header", {}, h("img", { src: "icons/48.png", alt: "", width: 18, height: 18 }), "Postmortem", close);
+const close = h("button", { class: "close", "aria-label": "Close", onclick: () => parent.postMessage("open-chess-analysis:close", "*") }, "✕");
+const head = h("header", {}, h("img", { src: "icons/48.png", alt: "", width: 18, height: 18 }), "Open-chess-analysis", close);
 const bar = h("progress", { max: 1, value: 0, "aria-label": "Analysis progress" });
 const status = h("p", { class: "muted" }, "Reviewing your game…");
 const working = new AbortController();
@@ -21,7 +21,7 @@ const open = h("button", {
     chrome.tabs.create({ url: chrome.runtime.getURL(`app/index.html#${key}?side=${side}`) });
     // The full review carries on from what is done here.
     working.abort();
-    parent.postMessage("postmortem:close", "*");
+    parent.postMessage("open-chess-analysis:close", "*");
   },
 }, "Open full review");
 main.replaceChildren(head, status, bar);

@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
 import { fileURLToPath } from "node:url";
 import { analyse, LEVELS } from "../web/engine.js";
-import init, { chesscomToPgn, parseGame, reviewGame, secondLook } from "../dist/web/core/postmortem_core.js";
+import init, { chesscomToPgn, parseGame, reviewGame, secondLook } from "../dist/web/core/open_chess_analysis_core.js";
 
 export function nodeEngine() {
   const script = fileURLToPath(new URL("../vendor/stockfish/stockfish-19-lite-single.js", import.meta.url));
@@ -27,7 +27,7 @@ export function nodeEngine() {
 }
 
 export async function loadCore() {
-  await init({ module_or_path: readFileSync(new URL("../dist/web/core/postmortem_core_bg.wasm", import.meta.url)) });
+  await init({ module_or_path: readFileSync(new URL("../dist/web/core/open_chess_analysis_core_bg.wasm", import.meta.url)) });
 }
 
 export async function review(text, level = "standard") {

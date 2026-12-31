@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { before, test } from "node:test";
-import { parseGame } from "../dist/web/core/postmortem_core.js";
+import { parseGame } from "../dist/web/core/open_chess_analysis_core.js";
 import { loadCore, review } from "../scripts/review.mjs";
 import { analyse, Analyst, parseInfo } from "../web/engine.js";
 import { annotatedPgn, lineScore, winOf } from "../web/format.js";

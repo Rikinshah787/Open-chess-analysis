@@ -47,7 +47,7 @@ function page(state) {
   vm.runInNewContext(source, context);
   return {
     fetched, stored,
-    close: () => receive({ data: "postmortem:close", source: undefined }),
+    close: () => receive({ data: "open-chess-analysis:close", source: undefined }),
     shown: () => mounted[0]?.children[0],
     async seconds(n) {
       for (let i = 0; i < n; i++) {

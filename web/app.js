@@ -5,7 +5,7 @@ import { showReview } from "./review.js";
 const main = document.getElementById("main");
 /** Shown by the extension on top of a Lichess page. */
 const embedded = parent !== window && new URLSearchParams(location.search).has("embed");
-const close = () => parent.postMessage("postmortem:close", "*");
+const close = () => parent.postMessage("open-chess-analysis:close", "*");
 if (embedded) document.querySelector(".top").append(h("button", { class: "back", onclick: close }, "Back to Lichess"));
 
 let running = null;

@@ -1,4 +1,4 @@
-# Postmortem
+# Open-chess-analysis
 
 Free, open-source game review for chess. It labels every move (brilliant, great,
 best, mistake, miss, blunder and more), gives both players an accuracy score and

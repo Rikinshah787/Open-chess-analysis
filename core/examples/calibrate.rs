@@ -5,7 +5,7 @@
 
 use std::io::{BufRead, stdin};
 
-use postmortem_core::score::{Score, game_accuracy};
+use open_chess_analysis_core::score::{Score, game_accuracy};
 
 fn main() {
     let (mut white, mut black, mut seconds) = (None, None, None);

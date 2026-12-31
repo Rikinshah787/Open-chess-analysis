@@ -35,8 +35,8 @@ progress::-webkit-progress-bar { background: var(--raised); }
 progress::-webkit-progress-value { background: var(--accent); }
 progress::-moz-progress-bar { background: var(--accent); }
 
-.top { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; }
-.brand { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 17px; color: var(--text); text-decoration: none; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; white-space: nowrap; padding: 12px 20px; }
+.brand { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: clamp(15px, 4.6vw, 17px); color: var(--text); text-decoration: none; }
 
 .back { background: var(--raised); font-weight: 600; padding: 8px 14px; }
 .back:hover { filter: brightness(1.1); }

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "Postmortem: free chess game review",
-  "short_name": "Postmortem",
+  "name": "Open-chess-analysis: free game review",
+  "short_name": "Open-chess-analysis",
   "version": "0.1.0",
   "description": "Reviews your Lichess and chess.com games when they end: brilliant moves, mistakes, blunders and accuracy. Free and open source.",
   "icons": { "16": "app/icons/16.png", "48": "app/icons/48.png", "128": "app/icons/128.png" },

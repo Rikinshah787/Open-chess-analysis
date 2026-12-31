@@ -94,7 +94,7 @@ function showCard() {
   const { key } = game;
   const frame = document.createElement("iframe");
   frame.src = api.runtime.getURL(`app/card.html?game=${encodeURIComponent(key)}&side=${site.side()}`);
-  frame.title = "Postmortem game review";
+  frame.title = "Open-chess-analysis game review";
   frame.style.cssText = "display:block;width:300px;height:290px;border:0;border-radius:14px;box-shadow:0 8px 30px rgb(0 0 0/.45);color-scheme:normal";
   mount(true, frame);
   game.frame = frame;
@@ -104,7 +104,7 @@ function showCard() {
 function showScreen() {
   const frame = document.createElement("iframe");
   frame.src = api.runtime.getURL(`app/index.html?embed=1#${game.key}?side=${site.side()}`);
-  frame.title = "Postmortem game review";
+  frame.title = "Open-chess-analysis game review";
   frame.style.cssText = "position:fixed;inset:0;width:100%;height:100%;border:0;color-scheme:normal";
   // The arrow keys should step through the review, not the page behind it.
   frame.addEventListener("load", () => frame.focus());
@@ -116,7 +116,7 @@ const open = () => (site.wantsScreen() ? showScreen() : showCard());
 
 function showButton() {
   const button = document.createElement("button");
-  button.textContent = "Review with Postmortem";
+  button.textContent = "Review with Open-chess-analysis";
   button.style.cssText = "font:650 14px system-ui,sans-serif;color:#fff;background:#0b7d70;border:0;border-radius:10px;padding:11px 16px;cursor:pointer;box-shadow:0 4px 16px rgb(0 0 0/.4)";
   button.addEventListener("click", async () => {
     const current = game;
@@ -129,7 +129,7 @@ function showButton() {
 }
 
 addEventListener("message", (event) => {
-  if (event.data === "postmortem:close" && game?.frame && event.source === game.frame.contentWindow) {
+  if (event.data === "open-chess-analysis:close" && game?.frame && event.source === game.frame.contentWindow) {
     host?.remove();
     host = null;
     if (site.wantsScreen()) showButton();
@@ -158,7 +158,7 @@ async function tick() {
     if (auto && (site.wantsScreen() || current.seconds >= WATCHED)) open();
     else showButton();
   } catch (error) {
-    console.warn("Postmortem could not read this game yet", error);
+    console.warn("Open-chess-analysis could not read this game yet", error);
   } finally {
     current.busy = false;
   }
