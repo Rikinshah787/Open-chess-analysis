@@ -18,7 +18,7 @@ export function gameKey(text) {
   const host = url.hostname.replace(/^www\./, "");
   if (host === "lichess.org") {
     // Players see a 12-character link; the first 8 are the public game id.
-    const id = url.pathname.match(/^\/(?:game\/export\/|embed\/(?:game\/)?)?([A-Za-z0-9]{8})(?:[A-Za-z0-9]{4})?(?:\/|$)/)?.[1];
+    const id = url.pathname.match(/^\/(?:game\/(?:export\/)?|embed\/(?:game\/)?)?([A-Za-z0-9]{8})(?:[A-Za-z0-9]{4})?(?:\/|$)/)?.[1];
     return id && !NOT_GAMES.has(id) ? `lichess/${id}` : null;
   }
   if (host === "chess.com") {
