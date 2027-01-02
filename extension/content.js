@@ -8,7 +8,7 @@ const api = globalThis.browser ?? globalThis.chrome;
 const sites = {
   "lichess.org": {
     find() {
-      const id = location.pathname.match(/^\/([A-Za-z0-9]{8})(?:[A-Za-z0-9]{4})?(?:\/(?:white|black))?\/?$/)?.[1];
+      const id = location.pathname.match(/^\/(?:game\/)?([A-Za-z0-9]{8})(?:[A-Za-z0-9]{4})?(?:\/(?:white|black))?\/?$/)?.[1];
       // Only game pages have a round or analysis board.
       return id && document.querySelector("main.round, main.analyse") ? `lichess/${id}` : null;
     },

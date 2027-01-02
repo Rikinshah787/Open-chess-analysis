@@ -136,6 +136,14 @@ test("lichess: the analysis page opens the full review straight away", async () 
   assert.equal(p.shown().tag, "iframe");
 });
 
+test("lichess: recognises the newer /game/ addresses", async () => {
+  for (const pathname of ["/game/q7ZvsdUF", "/game/q7ZvsdUF/black", "/game/q7ZvsdUFabcd"]) {
+    const p = page({ location: { hostname: "lichess.org", pathname }, selectors: ["main.analyse"] });
+    await p.seconds(1);
+    assert.match(p.shown()?.src ?? "nothing shown", /#lichess\/q7ZvsdUF\?side=white$/, pathname);
+  }
+});
+
 test("lichess: analysing an unfinished correspondence game shows nothing", async () => {
   const p = page({ location: lichess, selectors: ["main.analyse"], result: "*" });
   await p.seconds(200);
